@@ -16,10 +16,6 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 # Install Azure CLI
 RUN curl -sL https://aka.ms/InstallAzureCLIDeb | bash
 
-# Install Azure Bicep CLI & Extension
-RUN az bicep install \
-    && az bicep version
-
 # # HACK: Pin to specific version due to issues with latest version in USGov. See: https://github.com/Azure/azure-cli/issues/23985#issue-1383263012
 # RUN apt-get update \ 
 #     && AZ_DIST=$(lsb_release -cs) \
@@ -69,5 +65,9 @@ RUN useradd -m -d /home/agent agent
 RUN chown -R agent:agent /azp /home/agent
 
 USER agent
+
+# Install Azure Bicep CLI & Extension
+RUN az bicep install \
+    && az bicep version
 
 ENTRYPOINT [ "./start.sh" ]
