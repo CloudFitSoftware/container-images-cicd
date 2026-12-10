@@ -49,6 +49,12 @@ RUN mkdir -p /azp \
     && tar zxvf /azp/vsts-agent-linux-x64-*.tar.gz -C /azp \
     && rm /azp/vsts-agent-linux-x64-*.tar.gz
 
+# Install yq
+RUN curl -fsSL "https://github.com/mikefarah/yq/releases/download/v4.48.1/yq_linux_$(dpkg --print-architecture)" \
+      -o /usr/local/bin/yq \
+    && chmod 0755 /usr/local/bin/yq \
+    && yq --version
+
 # Set up the Azure DevOps agent
 WORKDIR /azp/
 COPY ./start.sh ./
